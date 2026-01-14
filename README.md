@@ -46,7 +46,7 @@ The simulation creates a visual world where agents must navigate obstacles to fi
 - **Sophia Hou:** Project writer, A* implementer, pathfinding researcher
 - **Christian Monsalve:** Full‑stack designer, implementer, analyst
 - **Dhruv Patel:** Implementer / analyst
-- **Frank Pena:** Team lead, project writer
+- **Frank Pena:** Project writer
 
 ---
 
