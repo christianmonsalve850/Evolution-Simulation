@@ -1,52 +1,57 @@
-# Evolution-Simulation
+# Evolution Simulation (CS440)
 
-## Comment Formatting
+**Evolution Simulation** is a natural selection simulation built with Python and Blender. It demonstrates evolutionary principles through agent-based modeling in a 3D environment where autonomous agents compete for resources, reproduce, and evolve over generations based on environmental pressures.
 
-<!-- 
-    Short one-sentence summary of what the function does.
-    @param param1 short description of param1
-    @param param2 short description of param2
-    @return short description of the return value 
--->
+---
 
+## 🚀 Overview
 
-## Folder Structure
+The simulation creates a visual world where agents must navigate obstacles to find food while managing energy. Over time, a genetic algorithm drives the evolution of traits like speed, vision radius, and size, while Deep Q-Networks (DQN) allow agents to learn survival behaviors during their lifetimes.
 
-NaturalSelectionSim/
-│
-├── blender/                    # 🎨 Visual assets (Blender-related)
-│   ├── scenes/                 # Saved .blend files or scene setups
-│   ├── materials/              # Custom materials, shaders, etc.
-│   ├── exports/                # Rendered videos or images
-│   └── assets/                 # Models, textures (optional)
-│
-├── src/                        # 🧠 Core simulation code
-│   ├── __init__.py
-│   ├── main.py                 # Entry point for running simulation logic
-│   ├── biome.py                # Creates or manages environment
-│   ├── agent.py                # Agent class and behavior logic
-│   ├── genetics.py             # Mutation, crossover, reproduction logic
-│   ├── simulation.py           # Main loop for running the simulation
-│   ├── render.py               # Blender bpy-based rendering helpers
-│   └── utils.py                # Misc utilities (math, random helpers, etc.)
-│
-├── data/                       # 📊 Simulation data
-│   ├── logs/                   # Logs or debug info
-│   ├── generations/            # Saved population stats (CSV, JSON, etc.)
-│   ├── checkpoints/            # Serialized states (e.g., pickle files)
-│   └── analysis/               # Post-processing scripts, graphs
-│
-├── docs/                       # 📝 Documentation
-│   ├── design.md               # Project design and notes
-│   ├── roadmap.md              # Future improvements
-│   └── references.md           # Research papers, videos, sources
-│
-├── tests/                      # 🧪 Unit tests
-│   ├── test_agent.py
-│   ├── test_genetics.py
-│   └── test_simulation.py
-│
-├── requirements.txt            # Python dependencies
-├── run_in_blender.py           # Wrapper script to run simulation inside Blender
-├── README.md                   # Overview and setup guide
-└── .gitignore
+---
+
+## 🎯 Key Objectives
+
+- **Demonstrate Natural Selection:** Show how traits shift due to resource scarcity and selection pressure.
+- **Model Survival Behaviors:** Agents search for food within a vision radius, consume energy while moving, and risk death from starvation or predation.
+- **Simulate Reproduction Dynamics:** Agents reach maturity and must meet food thresholds to reproduce; mating occurs via proximity-based detection.
+- **Multi-Generational Data Tracking:** Log population statistics and trait distributions (vision, speed, size) across generations for analysis.
+
+---
+
+## 🛠️ Tech Stack & Materials
+
+- **Language:** Python
+- **Visualization:** Blender API (`bpy`) for 3D rendering and scene management
+- **Libraries:** NumPy, Mathutils, PyTorch (DQN), Matplotlib (for analysis)
+- **Algorithms:**
+  - A* search for obstacle-aware pathfinding
+  - Genetic Algorithm (fitness selection + mutation) for evolution
+  - Reinforcement Learning (DQN) for within-lifetime behavior learning
+
+---
+
+## 📊 Summary of Results
+
+- **Efficiency:** Agents learned higher food-acquisition rates and improved energy efficiency over time.
+- **Environmental Adaptation:** Under food scarcity, agents evolved to be larger and slower to conserve energy.
+- **Predation Effects:** With predators present, agents trended toward higher vision radii, smaller sizes, and increased speed to improve evasion.
+- **Non-Random Evolution:** Logged data show trait changes are driven by selection pressure rather than pure stochastic drift.
+
+---
+
+## 👥 Authors & Roles
+
+- **David Comer:** Project implementer, GA researcher
+- **Sophia Hou:** Project writer, A* implementer, pathfinding researcher
+- **Christian Monsalve:** Full‑stack designer, implementer, analyst
+- **Dhruv Patel:** Implementer / analyst
+- **Frank Pena:** Team lead, project writer
+
+---
+
+## 💡 Lessons Learned
+
+- **Blender Scripting:** Programmatic creation and real-time visualization using Blender's API.
+- **AI Integration:** Combining pathfinding (A*), reinforcement learning (DQN), and long-term evolution (GA) in a single simulation.
+- **Software Engineering:** Value of version control, modular OOP design, and tests in complex simulation projects.
