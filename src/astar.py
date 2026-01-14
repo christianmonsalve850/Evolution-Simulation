@@ -11,9 +11,20 @@ sys.path.append(str((Path(__file__).resolve().parent.parent.parent.parent / 'src
 GRID_SIZE = 1.0
 
 def get_location(location, resolution=GRID_SIZE):
+    """
+    Convert a 3D location Vector into discrete grid coordinates using `resolution`.
+    @param location (Vector) input location with .x and .y
+    @param resolution (float) grid cell size
+    @return tuple(int, int) grid coordinates (x_idx, y_idx)
+    """
     return (int(location.x / resolution), int(location.y / resolution) )
    
 def create_map(grid_size=GRID_SIZE):
+    """
+    Build a grid map that marks tree objects as obstacles for pathfinding.
+    @param grid_size (float) cell resolution to use when mapping object radii
+    @return dict mapping (x, y) grid coordinates to "obstacle"
+    """
     #will mark trees as obstacles so the agents can avoid them
     grid = {}
     tree_obj = [obj for obj in bpy.data.objects if "tree" in obj.name]
@@ -34,9 +45,24 @@ def create_map(grid_size=GRID_SIZE):
     return grid
 
 def h(a, b):  #heuristic function for A* pathfinding (Euclidean distance)
+    """
+    Heuristic (Euclidean) distance between two grid cells `a` and `b`.
+    Used by the A* algorithm as the admissible heuristic.
+    @param a (tuple) grid coordinate (x, y)
+    @param b (tuple) grid coordinate (x, y)
+    @return float Euclidean distance
+    """
     return math.hypot(b[0] - a[0], b[1] - a[1])
 
 def find_path_a_star(start, end, grid_map):
+    """
+    Find a path from `start` to `end` using the A* algorithm on a discrete grid.
+    `grid_map` is a dict of blocked grid cells (checked by coordinates).
+    @param start (Vector) start location
+    @param end (Vector) end location
+    @param grid_map (dict) obstacle map keyed by grid coordinates
+    @return list[Vector] path (vectors preserving z) or empty list if none found
+    """
     start_node = get_location(start)
     end_node = get_location(end)    #goal node
 

@@ -27,6 +27,12 @@ def spawn_agents(controller, num_agents=NUM_AGENTS):
     return agents
 
 def spawn_predators(controller, num_predators=NUM_PREDATORS):
+    """
+    Spawn a list of Predator instances at random locations.
+    @param controller (Controller) simulation controller reference
+    @param num_predators (int) number of predators to spawn
+    @return list[Predator] created Predator instances
+    """
     predators = []
 
     for i in range(num_predators):

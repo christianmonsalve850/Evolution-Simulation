@@ -23,7 +23,7 @@ class Predator:
         self.num = num
         self.controller = controller
         self.alive = True
-        self.food_limit = 3
+        self.food_limit = 1
         self.obj = create_predator()
         self.vision_radius = (BIOME_SIZE / 4)
         self.speed = 0.3
@@ -32,6 +32,9 @@ class Predator:
         self.last_damaged_agent = None
     
     def set_spawn(self):
+        """
+        Randomize the predator's spawn position inside the interior biome bounds.
+        """
         half = BIOME_SIZE / 2
         padded_half = half - (BIOME_SIZE / 4)
 
@@ -70,6 +73,11 @@ class Predator:
         return [item[0] for item in visible]
     
     def find_nearest_agent(self, exclude=None):
+        """
+        Return the nearest agent to this predator, optionally excluding one agent.
+        @param exclude (Agent|None) agent instance to ignore when searching
+        @return Agent|None nearest agent or None if none found
+        """
         nearest = None
         min_dist = float("inf")
 
@@ -169,11 +177,21 @@ class Predator:
         return False  # damaged but not eaten
     
     def can_attack(self, target, attack_distance=0.6):
+        """
+        Check whether `target` agent is within attack distance.
+        @param target (Agent) agent to check
+        @param attack_distance (float) max distance considered an attack
+        @return bool True if within attack distance
+        """
         dx = target.obj.location.x - self.obj.location.x
         dy = target.obj.location.y - self.obj.location.y
         return math.hypot(dx, dy) <= attack_distance
 
     def movement(self):
+        """
+        Execute the predator's behavior for a simulation tick: chase and attack nearby prey
+        (if available) or wander randomly otherwise.
+        """
         prey = self.find_nearest_agent(self.last_damaged_agent)
 
         # --- Case 1: There is prey ---

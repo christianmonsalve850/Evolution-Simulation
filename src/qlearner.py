@@ -125,12 +125,24 @@ class QLearner:
         return loss.item()
     
     def clone(self):
+        """
+        Return a shallow-clone of this QLearner with copied network weights.
+        Useful for creating offspring agents that inherit policy parameters.
+        @return QLearner cloned learner with identical weights
+        """
         clone = QLearner(self.input_dim, self.n_actions)
         clone.online.load_state_dict(self.online.state_dict())
         clone.target.load_state_dict(self.target.state_dict())
         return clone
     
     def mutate_weights(self, rate=0.1, strength=0.1):
+        """
+        Apply random perturbations to the online network weights.
+        Each parameter has probability `rate` to be perturbed by Gaussian noise
+        scaled by `strength`.
+        @param rate (float) probability a parameter tensor receives noise
+        @param strength (float) standard deviation of the noise
+        """
         with torch.no_grad():
             for param in self.online.parameters():
                 if random.random() < rate:

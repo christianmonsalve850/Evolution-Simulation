@@ -10,6 +10,11 @@ from astar import find_path_a_star
 sys.path.append(str((Path(__file__).resolve().parent.parent.parent.parent / 'src').resolve()))
 
 def move_towards_food(agent):
+    """
+    Move `agent` toward its nearest food. Uses A* pathfinding when no current path
+    is available and attempts to eat when the target is reached.
+    @param agent (Agent) agent performing the action
+    """
     nf = agent.find_nearest_food()
     if nf is not None:
         if not agent.current_path:
@@ -23,6 +28,10 @@ def move_towards_food(agent):
             eaten = agent.try_eat(nf)
 
 def move_to_random_point(agent):
+    """
+    Move the `agent` by a small random step within biome bounds and apply energy cost.
+    @param agent (Agent) agent to move
+    """
     dx = random.uniform(-STEP_SIZE, STEP_SIZE)
     dy = random.uniform(-STEP_SIZE, STEP_SIZE)
 
@@ -40,6 +49,11 @@ def move_to_random_point(agent):
         agent.speed ** 3) * move_factor) * ENERGY_SCALING)
 
 def wander(agent):
+    """
+    Perform wander movement based on agent's `wander_type`, enforce bounds, and
+    apply movement energy cost.
+    @param agent (Agent) agent to move
+    """
     dx, dy = agent.get_movement()
 
     new_x = agent.obj.location.x + dx
@@ -63,9 +77,17 @@ def wander(agent):
             agent.speed ** 3) * move_factor) * ENERGY_SCALING)
 
 def stay(agent):
+    """
+    Agent stays in place; apply a small energy penalty.
+    @param agent (Agent) agent that stays
+    """
     agent.energy -= 0.01
 
 def reproduce(agent):
+    """
+    Trigger the agent to attempt reproduction using its internal logic.
+    @param agent (Agent) agent attempting to reproduce
+    """
     agent.attempt_reproduction()
 
 def run(agent):

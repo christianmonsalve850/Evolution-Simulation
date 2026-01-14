@@ -19,6 +19,13 @@ trees = {"kalamansi": "kalamansi_tree.blend",
          "lemon": "lemon_tree.blend"}
 
 def place_trees(num_trees, x_bounds, y_bounds):
+    """
+    Place `num_trees` random tree instances into the scene using asset .blend files.
+    @param num_trees (int) number of tree instances to place
+    @param x_bounds (tuple[float, float]) (min,max) x placement bounds
+    @param y_bounds (tuple[float, float]) (min,max) y placement bounds
+    @return None
+    """
     for _ in range(num_trees):
         tree_key = np.random.choice(list(trees.keys()))
         file_name = trees[tree_key]
@@ -54,17 +61,12 @@ def place_trees(num_trees, x_bounds, y_bounds):
 
         scale_factor = random.uniform(0.7, 0.8)
         new_tree.scale = (scale_factor, scale_factor, scale_factor)
-    """
-    Place `num_trees` copies of `object_name` from `tree_path` into the scene.
-    @param tree_path (str) path to the .blend file containing the tree object
-    @param object_name (str) name of the object inside the blend to copy
-    @param num_trees (int) number of tree instances to place
-    @param x_bounds (tuple[float, float]) (min,max) x placement bounds
-    @param y_bounds (tuple[float, float]) (min,max) y placement bounds
-    @return None
-    """
 
 def create_camera_sun():
+    """
+    Create a default camera and sun light for the scene and link them.
+    @return None
+    """
 
     # Create camera
     cam_data = bpy.data.cameras.new(name="MyCamera")
@@ -96,10 +98,6 @@ def create_camera_sun():
     sun_obj.location = (0, 0, 15)
 
     sun_data.energy = 2
-    """
-    Create a default camera and sun light for the scene and link them.
-    @return None
-    """
 
 
 def create_biome(size=BIOME_SIZE, thickness=1.0):

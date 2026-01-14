@@ -63,6 +63,13 @@ class Agent:
             pass
 
     def normalize_value(self, value, min_val, max_val):
+        """
+        Normalize a scalar `value` into the range [0.0, 1.0] using the provided bounds.
+        @param value (float) value to normalize
+        @param min_val (float) lower bound
+        @param max_val (float) upper bound
+        @return float normalized value in [0.0, 1.0]
+        """
         return max(0.0, min(1.0, (
             value - min_val) / (max_val - min_val)))
 
@@ -379,6 +386,10 @@ class Agent:
         return dx, dy
     
     def dead_agent(self):
+        """
+        Handle agent death: mark as not alive, place a gravestone object into the scene
+        and perform any final visual cleanup.
+        """
         grave_path = str((Path(__file__).resolve().parent.parent / 'blender/assets' / 'Gravestone.blend').resolve())
         grave_name = "Grave"
         self.alive = False

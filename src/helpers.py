@@ -21,6 +21,11 @@ def create_agent(x, y):
     return obj
 
 def get_coords(biome_size=BIOME_SIZE):
+    """
+    Return a random coordinate positioned along the biome's perimeter edges.
+    @param biome_size (float) size of the square biome
+    @return tuple(float, float) (x, y) coordinate on the biome edge
+    """
     half = biome_size / 2
     padded_half = half - 1
 
@@ -42,6 +47,11 @@ def get_coords(biome_size=BIOME_SIZE):
     return (x, y)
 
 def create_predator():
+    """
+    Create and return a visual predator Blender object at a random interior location.
+    Predator objects are slightly larger and given a red material by default.
+    @return (bpy.types.Object) created Blender predator object
+    """
     half = BIOME_SIZE / 2
     padded_half = half - (BIOME_SIZE / 4)
 

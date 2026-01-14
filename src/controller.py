@@ -21,13 +21,21 @@ class SimulationController:
         self.pending_reset = False
 
     def start_sim(self):
+        """
+        Initialize the simulation: create biome, spawn agents, predators and food,
+        and write the starting agents log.
+        """
         self.biome = create_biome()
         self.agents = spawn_agents(self)
-        # self.predators = spawn_predators(self)
+        self.predators = spawn_predators(self)
         self.food = spawn_food(NUM_FOOD)
         log_starting_agents(self)
 
     def next_cycle(self):
+        """
+        Advance the simulation to the next cycle. Handles generation transitions,
+        respawning food, and cleaning up objects (graves, old agent objects).
+        """
 
         print(f"Cycle {self.cycle_count}, Agents {len(self.agents)}")
 
@@ -42,8 +50,8 @@ class SimulationController:
             for agent in self.agents:
                 bpy.data.objects.remove(agent.obj, do_unlink=True)
 
-            # for predator in self.predators:
-            #     predator.food_limit = 2  
+            for predator in self.predators:
+                predator.food_limit = 1
       
             self.agents.clear()
             
@@ -60,9 +68,9 @@ class SimulationController:
                 agent.age += 1
                 agent.set_reproduction_status()   
 
-            # for predator in self.predators:
-            #     predator.food_limit = 3
-            #     predator.set_spawn()         
+            for predator in self.predators:
+                predator.food_limit = 1
+                predator.set_spawn()         
 
         # 2 — Respawn food for the new generation
         for food in self.food:
@@ -103,8 +111,8 @@ class SimulationController:
                 agent.attempt_reproduction()
                 agent.movement()
 
-            # for predator in self.predators:
-            #     predator.movement()
+            for predator in self.predators:
+                predator.movement()
 
             self.cycle_frame_counter += FRAME_RATE
                 
