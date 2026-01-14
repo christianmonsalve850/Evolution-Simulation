@@ -1,7 +1,7 @@
 BIOME_SIZE = 50
 NUM_AGENTS = 30
 NUM_PREDATORS = 0
-NUM_FOOD = 10
+NUM_FOOD = 40
 MAX_VISION_RADIUS = 10
 MIN_VISION_RADIUS = 1
 WANDER_TYPE = ['up_left', 'up_right', 'down_left', 'down_right']

@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 sys.path.append(str((Path(__file__).resolve().parent.parent.parent.parent / 'src').resolve()))
 
-from constants import GENERATION_LENGTH, AGENTS_PER_GEN, NUM_FOOD, FRAME_RATE, FRAME_DELAY, CYCLE_FRAME_LIMIT, PARENTS_TO_KEEP
+from constants import GENERATION_LENGTH, AGENTS_PER_GEN, NUM_FOOD, CYCLE_FRAME_LIMIT, PARENTS_TO_KEEP
 from evolution import select_parents, spawn_next_generation
 from logs import log_agents_for_cycle, log_starting_agents, log_generation_traits
 from plane import create_biome
@@ -104,27 +104,25 @@ class SimulationController:
             bpy.context.scene.frame_set(0)
             return  # prevent movement logic on the reset frame
         
-        # Only move every MOVE_INTERVAL frames
-        if (frame % FRAME_RATE == 0) and (frame >= FRAME_DELAY):
 
-            for agent in self.agents:
-                agent.attempt_reproduction()
-                agent.movement()
+        for agent in self.agents:
+            agent.attempt_reproduction()
+            agent.movement()
 
-            for predator in self.predators:
-                predator.movement()
+        for predator in self.predators:
+            predator.movement()
 
-            self.cycle_frame_counter += FRAME_RATE
-                
-            if self.cycle_frame_counter >= CYCLE_FRAME_LIMIT:
-                # End of current cycle – bump cycle counter
-                self.cycle_count += 1
+        self.cycle_frame_counter += 1
+            
+        if self.cycle_frame_counter >= CYCLE_FRAME_LIMIT:
+            # End of current cycle – bump cycle counter
+            self.cycle_count += 1
 
-                # 🔹 Log all *alive* agents for this cycle
-                log_agents_for_cycle(self)
+            # 🔹 Log all *alive* agents for this cycle
+            log_agents_for_cycle(self)
 
-                # Move to the next cycle (reset positions, food, etc.)
-                self.next_cycle()
-                self.pending_reset = True  # schedule the frame reset
-                
-                return
+            # Move to the next cycle (reset positions, food, etc.)
+            self.next_cycle()
+            self.pending_reset = True  # schedule the frame reset
+            
+            return

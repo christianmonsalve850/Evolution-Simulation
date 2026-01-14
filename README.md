@@ -55,3 +55,10 @@ The simulation creates a visual world where agents must navigate obstacles to fi
 - **Blender Scripting:** Programmatic creation and real-time visualization using Blender's API.
 - **AI Integration:** Combining pathfinding (A*), reinforcement learning (DQN), and long-term evolution (GA) in a single simulation.
 - **Software Engineering:** Value of version control, modular OOP design, and tests in complex simulation projects.
+
+---
+
+## ⚠️ Reproducibility Note
+
+This simulation is computationally intensive and tuned for long-running local experiments.
+Running full experiments may take several minutes to hours depending on hardware.
