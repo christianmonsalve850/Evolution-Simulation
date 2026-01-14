@@ -42,9 +42,9 @@ The simulation creates a visual world where agents must navigate obstacles to fi
 
 ## 👥 Authors & Roles
 
+- **Christian Monsalve:** Team-lead, full‑stack designer, implementer, analyst
 - **David Comer:** Project implementer, GA researcher
 - **Sophia Hou:** Project writer, A* implementer, pathfinding researcher
-- **Christian Monsalve:** Full‑stack designer, implementer, analyst
 - **Dhruv Patel:** Implementer / analyst
 - **Frank Pena:** Project writer
 
